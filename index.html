@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="QuizPoint - JAMB CBT practice platform.">
+    <title>QuizPoint | JAMB CBT Practice</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header class="main-header">
+    <div class="container nav-container">
+
+        <a href="#" class="logo" id="brandHome">QuizPoint</a>
+
+        <nav class="nav-actions" id="guestActions">
+            <button class="btn btn-outline" id="navLoginBtn">
+                Log In
+            </button>
+        </nav>
+
+        <div class="nav-actions hidden" id="userNavActions">
+            <span id="navUserName">Student</span>
+            <button class="btn btn-outline" id="navDashboardBtn">
+                Dashboard
+            </button>
+            <button class="btn btn-outline" id="logoutBtn">
+                Log Out
+            </button>
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+    <!-- HOME PAGE -->
+    <section id="homePage" class="page-section active-page">
+
+        <div class="hero-section">
+            <div class="container hero-content">
+
+                <span class="eyebrow">WELCOME TO QUIZPOINT</span>
+
+                <h1>
+                    Prepare Smarter.
+                    <span>Perform Better.</span>
+                </h1>
+
+                <p>
+                    Your JAMB CBT practice platform.
+                    Challenge yourself with examination questions
+                    and prepare confidently for UTME.
+                </p>
+
+                <button class="btn btn-primary" id="heroRegisterBtn">
+                    Get Started
+                </button>
+
+                <button class="btn btn-outline" id="heroLoginBtn">
+                    Log In
+                </button>
+
+            </div>
+        </div>
+
+        <section id="features" class="section-padding">
+            <div class="container">
+
+                <h2>Why Choose QuizPoint?</h2>
+
+                <div class="feature-grid">
+
+                    <article class="feature-card">
+                        <h3>Five Subjects</h3>
+                        <p>Mathematics, English, Chemistry, Physics and Biology.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <h3>Timed CBT</h3>
+                        <p>15 questions in 10 minutes per subject.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <h3>Track Results</h3>
+                        <p>Monitor your examination performance.</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+    </section>
+
+
+    <!-- LOGIN PAGE -->
+    <section id="authPage" class="page-section auth-section">
+
+        <div class="container auth-container">
+
+            <div class="auth-card">
+
+                <div class="auth-heading">
+                    <h2>Welcome to QuizPoint</h2>
+                    <p>Enter your name to continue.</p>
+                </div>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="studentName">Full Name</label>
+                        <input
+                            type="text"
+                            id="studentName"
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">
+                        Continue
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STUDENT DASHBOARD -->
+    <section id="studentDashboard" class="page-section">
+
+        <div class="container dashboard-container">
+
+            <div class="dashboard-welcome">
+                <div>
+                    <span class="eyebrow">STUDENT DASHBOARD</span>
+                    <h1>Welcome, <span id="studentWelcomeName">Student</span></h1>
+                    <p>Choose a subject to begin practising.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <span>Total Attempts</span>
+                    <h2 id="totalAttempts">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <span>Average Score</span>
+                    <h2 id="averageScore">0%</h2>
+                </article>
+
+                <article class="stat-card">
+                    <span>Available Subjects</span>
+                    <h2>5</h2>
+                </article>
+
+            </div>
+
+            <h2>Choose Your Subject</h2>
+
+            <div class="subject-grid" id="subjectGrid">
+                <!-- JavaScript generates subject cards here. -->
+            </div>
+
+            <h2>Recent Results</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Score</th>
+                            <th>Percentage</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentAttemptsBody">
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EXAMINATION INSTRUCTIONS -->
+    <section id="instructionsPage" class="page-section">
+
+        <div class="container instructions-container">
+
+            <div class="instructions-card">
+
+                <h1>Examination Instructions</h1>
+
+                <p>Subject: <strong id="instructionSubject"></strong></p>
+                <p>Questions: 15</p>
+                <p>Duration: 10 Minutes</p>
+                <p>Choose one answer from options A–D.</p>
+                <p>Your examination submits automatically when time expires.</p>
+
+                <button class="btn btn-primary" id="beginExamBtn">
+                    Start Examination
+                </button>
+
+                <button class="btn btn-outline" id="cancelExamBtn">
+                    Back to Dashboard
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CBT EXAMINATION -->
+    <section id="examPage" class="page-section">
+
+        <div class="container exam-container">
+
+            <div class="exam-header">
+                <div>
+                    <h1 id="examSubjectTitle">Mathematics</h1>
+                    <p id="questionProgress">Question 1 of 15</p>
+                </div>
+
+                <div class="timer-card">
+                    <span>TIME REMAINING</span>
+                    <h2 id="examTimer">10:00</h2>
+                </div>
+            </div>
+
+            <div class="exam-progress-track">
+                <div class="exam-progress-fill" id="examProgressFill"></div>
+            </div>
+
+            <div class="question-panel">
+
+                <h2 id="questionText">Question appears here.</h2>
+
+                <div id="answerOptions" class="answer-options">
+                    <!-- JavaScript generates A–D options here. -->
+                </div>
+
+                <div class="question-navigation">
+
+                    <button class="btn btn-outline" id="previousQuestionBtn">
+                        Previous
+                    </button>
+
+                    <button class="btn btn-primary" id="nextQuestionBtn">
+                        Next
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="question-palette">
+                <h3>Question Navigator</h3>
+
+                <div id="questionNumberGrid"></div>
+
+                <p><span id="paletteAnswered">Answered: 0</span></p>
+                <p><span id="paletteRemaining">Unanswered: 15</span></p>
+            </div>
+
+            <button class="btn btn-primary" id="submitExamBtn">
+                Submit Examination
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESULTS PAGE -->
+    <section id="resultsPage" class="page-section">
+
+        <div class="container results-container">
+
+            <h1>Examination Results</h1>
+
+            <div class="result-score-card">
+                <span>Your Score</span>
+                <h2 id="resultScore">0/15</h2>
+                <h3 id="resultPercentage">0%</h3>
+                <p id="resultRemark">Keep practising!</p>
+            </div>
+
+            <div class="result-stats-grid">
+
+                <div>
+                    <span>Correct</span>
+                    <h3 id="correctAnswers">0</h3>
+                </div>
+
+                <div>
+                    <span>Wrong</span>
+                    <h3 id="wrongAnswers">0</h3>
+                </div>
+
+                <div>
+                    <span>Unanswered</span>
+                    <h3 id="unansweredQuestions">0</h3>
+                </div>
+
+            </div>
+
+            <h2>Answer Review</h2>
+
+            <div id="answerReviewContainer"></div>
+
+            <button class="btn btn-primary" id="resultDashboardBtn">
+                Dashboard
+            </button>
+
+            <button class="btn btn-outline" id="retryExamBtn">
+                Try Again
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="main-footer">
+    <div class="container">
+        <h3>QuizPoint</h3>
+        <p>Learn. Practice. Excel.</p>
+        <p>© 2026 QuizPoint. All rights reserved.</p>
+    </div>
+</footer>
+
+
+<!-- NOTIFICATIONS -->
+<div id="notification" class="notification hidden"></div>
+
+
+<!-- SUBMISSION CONFIRMATION -->
+<div id="submitConfirmation" class="modal-overlay hidden">
+
+    <div class="modal-content">
+
+        <h2>Submit Examination?</h2>
+
+        <p>Are you sure you want to submit your answers?</p>
+
+        <button class="btn btn-outline" id="cancelSubmitBtn">
+            Continue Exam
+        </button>
+
+        <button class="btn btn-primary" id="confirmSubmitBtn">
+            Submit
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+</html>
